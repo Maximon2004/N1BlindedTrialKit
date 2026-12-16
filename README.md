@@ -1,12 +1,26 @@
 # N1BlindedTrialKit
 
-[![Swift Tests](https://github.com/Maximon2004/N1BlindedTrialKit/actions/workflows/tests.yml/badge.svg)](https://github.com/Maximon2004/N1BlindedTrialKit/actions/workflows/tests.yml)
+**A personal research and software project exploring randomisation, blinding and individual responses to everyday interventions.**
 
-A lightweight, pure-Foundation Swift package for running and evaluating **self-blinded N-of-1 crossover experiments** on Apple platforms (macOS 14+ / iOS 17+).
+### Background & Motivation
 
-Extracted from a personal self-tracking project to explore clean randomization, blinding logic, and local-first privacy in Swift. It is built for everyday, acute interventions that can realistically be blinded at home (such as caffeinated vs. decaf coffee, magnesium, or L-theanine), helping reduce expectation bias without relying on external servers.
+How can we distinguish the actual effects of an intervention from our own expectations?
 
-> **Disclaimer:** Personal open-source learning & prototyping project — **not a medical device** and not validated for clinical decision-making.
+This question motivated me to explore the methodology behind blinded N-of-1 crossover experiments and translate these principles into a digital tool.
+
+As a Biomedical Sciences undergraduate, I developed this project to deepen my understanding of experimental design, data analysis and the potential of digital technologies in research.
+
+The project explores how individuals can systematically collect and evaluate observations while reducing potential sources of bias.
+
+### Key Concepts
+
+- **Randomisation** — Assigning interventions in a balanced, randomised sequence.
+- **Blinding** — Keeping intervention assignments concealed until the experiment is unblinded.
+- **Data collection** — Recording physiological and subjective observations.
+- **Statistical analysis** — Comparing outcomes and calculating effect sizes.
+- **Data privacy** — Processing data locally without external servers.
+
+*This is an independent educational prototype. It has not been clinically validated.*
 
 ## Demo (from the N=1 iOS App)
 
@@ -18,7 +32,9 @@ Extracted from a personal self-tracking project to explore clean randomization, 
   <img src="docs/screenshots/03-protocol-progress.jpg" width="240" alt="Active N=1 Protocol Progress and Metrics" />
 </p>
 
-## Core Principles
+## Technical details
+
+[![Swift Tests](https://github.com/Maximon2004/N1BlindedTrialKit/actions/workflows/tests.yml/badge.svg)](https://github.com/Maximon2004/N1BlindedTrialKit/actions/workflows/tests.yml)
 
 - **Balanced Randomization**: Supports two practical at-home setups — numbered daily envelopes (`#01`–`#NN`) with a fair 50/50 split across active and placebo days, or two labeled containers (`Code A` / `Code B`).
 - **Strict Blinding (No Accidental Peeking)**: Condition assignments stay locked throughout the trial, and both statistical analysis and CSV export remain disabled until the study is intentionally unblinded.
