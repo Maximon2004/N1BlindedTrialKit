@@ -35,6 +35,9 @@ Sources/N1BlindedTrialKit/
 
 ## Quickstart
 
+<details>
+<summary>Show Swift Usage Example</summary>
+
 ```swift
 import Foundation
 import N1BlindedTrialKit
@@ -92,6 +95,8 @@ if let csv = BlindedCSVExporter.encodeCSV(
     print(csv)
 }
 ```
+
+</details>
 
 ## Running Tests
 
