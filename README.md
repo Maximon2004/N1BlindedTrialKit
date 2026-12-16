@@ -11,24 +11,24 @@ Extracted from a personal self-tracking project to explore clean randomization, 
 ## Demo (from the N=1 iOS App)
 
 <p align="left">
-  <img src="docs/screenshots/01-blinded-setup.png" width="260" alt="Blinded N=1 Trial Setup" />
+  <img src="docs/screenshots/01-blinded-setup.png" width="240" alt="Blinded N=1 Trial Setup" />
   &nbsp;
-  <img src="docs/screenshots/02-protocols-overview.png" width="260" alt="Protocols Overview with Blinded N=1 Entry" />
+  <img src="docs/screenshots/02-protocols-overview.png" width="240" alt="Protocols Overview with Blinded N=1 Entry" />
+  &nbsp;
+  <img src="docs/screenshots/03-protocol-progress.jpg" width="240" alt="Active N=1 Protocol Progress and Metrics" />
 </p>
 
 ## Core Principles
 
-- **Testable, Balanced Randomization**: Supports both per-day numbered envelopes (`#01`–`#NN`, guaranteeing exact `n/2` balance on even durations and `±1` on odd durations) and complementary two-container (`Code A` / `Code B`) designs. All generators accept any Swift `RandomNumberGenerator` so unit tests stay 100% reproducible.
-- **Zero-Leak Invariant**: The serialized randomization key (`sealedKeyPayload`) is encapsulated inside `BlindedTrialConfig`. While `isUnblinded == false`, every condition lookup (`revealedKeyMap()`, `revealedArm(for:)`, `revealedArmLabel(for:)`), the statistical engine (`BlindedStudyEngine.evaluate(...)`), and the CSV exporter (`BlindedCSVExporter.encodeCSV(...)`) strictly return `nil`, and joined daily observations mask `condition` to `nil`.
-- **Deferred Zero-Knowledge Unblinding**: Supports workflows where a friend or helper prepares the labels, holds the allocation key until the experiment ends, and supplies a validated JSON key file (`{"#01": "condition_a", ...}`, `{"key": ...}`, or `{"assignments": ...}`) with a 1 MiB size guardrail.
-- **Statistical Engine & Guardrails**:
-  - Per-condition descriptive statistics (active days vs. placebo days: `n`, mean, Bessel-corrected sample SD, median)
-  - Pooled-SD Cohen's *d* effect sizes
-  - Low-sample guardrail (`n < 5` days per condition) to flag noisy N-of-1 estimates
-  - Circular midnight-centered clock-time averaging (`[-720, +720)` min) so bedtimes crossing midnight (e.g., `23:30` and `00:30`) average cleanly to `00:00`
-  - **Blinding Integrity Score**: Evaluates daily self-guesses (`active` / `placebo` / `unsure`) against revealed assignments to check whether blinding actually held (chance ≈ 50%)
-  - Extensible `BlindedCustomMetricProvider` protocol for arbitrary daily endpoints (cognitive tasks, subjective ratings, wearable metrics)
-- **Privacy-by-Design & Safe Export**: Zero network calls, zero third-party dependencies, no persistence lock-in (value types only), and RFC-4180 CSV export with OWASP spreadsheet formula-injection neutralization (`=`, `+`, `-`, `@`, `\t`, `\r`).
+- **Balanced Randomization**: Supports two practical at-home setups — numbered daily envelopes (`#01`–`#NN`) with a fair 50/50 split across active and placebo days, or two labeled containers (`Code A` / `Code B`).
+- **Strict Blinding (No Accidental Peeking)**: Condition assignments stay locked throughout the trial, and both statistical analysis and CSV export remain disabled until the study is intentionally unblinded.
+- **Helper / Zero-Knowledge Mode**: A friend or helper can prepare the samples, hold the randomization key as a small JSON file, and share it only after the trial ends to unblind the results.
+- **Built-in Analysis & Guardrails**:
+  - Active vs. Placebo comparison (averages, spread, and effect size via Cohen's *d*)
+  - Low-sample warning when fewer than 5 days per condition are logged
+  - Accurate bedtime averaging across midnight (e.g., `23:30` and `00:30` average to `00:00`)
+  - Blinding Integrity check (compares daily guesses against actual assignments to see if blinding really held)
+- **Local-First Privacy & Clean Export**: Runs completely offline with no external servers or third-party dependencies, and exports clean CSV files ready for Excel, R, or Python.
 
 ## Package Structure
 
