@@ -8,6 +8,14 @@ Extracted from a personal self-tracking project to explore clean randomization, 
 
 > **Disclaimer:** Personal open-source learning & prototyping project — **not a medical device** and not validated for clinical decision-making.
 
+## Demo (from the N=1 iOS App)
+
+<p align="left">
+  <img src="docs/screenshots/01-blinded-setup.png" width="260" alt="Blinded N=1 Trial Setup" />
+  &nbsp;
+  <img src="docs/screenshots/02-protocols-overview.png" width="260" alt="Protocols Overview with Blinded N=1 Entry" />
+</p>
+
 ## Core Principles
 
 - **Testable, Balanced Randomization**: Supports both per-day numbered envelopes (`#01`–`#NN`, guaranteeing exact `n/2` balance on even durations and `±1` on odd durations) and complementary two-container (`Code A` / `Code B`) designs. All generators accept any Swift `RandomNumberGenerator` so unit tests stay 100% reproducible.
