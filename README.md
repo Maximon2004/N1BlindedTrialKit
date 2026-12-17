@@ -22,15 +22,13 @@ The project explores how individuals can systematically collect and evaluate obs
 
 *This is an independent educational prototype. It has not been clinically validated.*
 
-## Demo (from the N=1 iOS App)
+## Inside the N=1 iOS app
 
-<p align="left">
-  <img src="docs/screenshots/01-blinded-setup.png" width="240" alt="Blinded N=1 Trial Setup" />
-  &nbsp;
-  <img src="docs/screenshots/02-protocols-overview.png" width="240" alt="Protocols Overview with Blinded N=1 Entry" />
-  &nbsp;
-  <img src="docs/screenshots/03-protocol-progress.jpg" width="240" alt="Active N=1 Protocol Progress and Metrics" />
-</p>
+The **Blinded N=1** option opens the setup for a blinded comparison. The **Caffeine Timing Log** is a separate observational example. All values shown are synthetic demo data.
+
+| Protocol overview | Blinded A/B setup | Caffeine log |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01-protocols-overview.webp" width="240" alt="Protocols tab with the Blinded N=1 option and active caffeine log" /> | <img src="docs/screenshots/03-blinded-setup.webp" width="240" alt="Setup for a 14-day comparison using numbered envelopes or two coded bottles" /> | <img src="docs/screenshots/02-caffeine-log.webp" width="240" alt="Day five of the caffeine log with adherence, sleep trends and heart rate variability" /> |
 
 ## Technical details
 
